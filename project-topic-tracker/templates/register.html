@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Create account · Trackwell{% endblock %}
+{% block page_id %}auth{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-aside">
+    <div class="auth-quote-mark">✳</div>
+    <blockquote>A little structure.<br>A lot more momentum.</blockquote>
+    <p>Your projects deserve a home that helps them move forward.</p>
+    <div class="auth-aside-art"><span class="art-ring"></span><span class="art-leaf">↗</span><span class="art-check">✓</span></div>
+  </div>
+  <div class="auth-card">
+    <span class="eyebrow">YOUR NEXT CHAPTER</span>
+    <h1>Let’s get started.</h1>
+    <p class="form-subtitle">Create a free account to organize your work.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Your name<input type="text" name="name" autocomplete="name" placeholder="Alex Morgan" maxlength="80" required autofocus></label>
+      <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Password<input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
+      <button class="button button-full" type="submit">Create account <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    <p class="fine-print">By creating an account, you agree to use Trackwell responsibly.</p>
+  </div>
+</section>
+{% endblock %}

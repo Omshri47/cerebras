@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Insights · Trackwell{% endblock %}
+{% block page_id %}analytics{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>{% endblock %}
+{% block content %}
+<section class="dashboard-top analytics-top"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR INSIGHTS</div><h1>Progress, in <span>perspective.</span></h1><p class="page-lede">A clear picture of your work and what’s moving forward.</p></div><a class="button button-quiet" href="{{ url_for('dashboard') }}">← Back to workspace</a></section>
+<section class="analytics-summary" id="analytics-summary"><div class="summary-item"><span>Tasks completed</span><strong id="analytics-completed">—</strong></div><div class="summary-item"><span>Tasks in your plan</span><strong id="analytics-total">—</strong></div><div class="summary-item"><span>Blockers to clear</span><strong id="analytics-blockers">—</strong></div><div class="summary-item"><span>Overall completion</span><strong id="analytics-rate">—</strong></div></section>
+<section class="analytics-grid">
+  <article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Topic status</h2></div></div><div class="chart-wrap chart-doughnut"><canvas id="status-chart" aria-label="Topics by status" role="img"></canvas><div class="chart-center"><strong id="topic-total-center">0</strong><span>topics</span></div></div><div class="chart-legend" id="status-legend"></div></article>
+  <article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">TOPIC MOMENTUM</span><h2>Progress by topic</h2></div></div><div class="chart-wrap chart-bars"><canvas id="progress-chart" aria-label="Progress by topic" role="img"></canvas></div></article>
+</section>
+<section class="panel detail-panel"><div class="panel-heading"><div><span class="eyebrow">THE DETAIL</span><h2>Every topic, at a glance</h2></div><a href="{{ url_for('dashboard') }}" class="inline-link">Update your work <span>↗</span></a></div><div id="analytics-topic-list" class="analytics-topic-list"><div class="loading-state">Loading your insights…</div></div></section>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+{% endblock %}

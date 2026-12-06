@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Plan with clarity · Trackwell{% endblock %}
+{% block page_id %}landing{% endblock %}
+{% block shell_class %}landing-shell{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> A little more clarity, every day</div>
+    <h1>Make progress<br>feel <span>possible.</span></h1>
+    <p class="hero-intro">Turn big project topics into small, clear next steps. Keep your momentum visible and blockers out in the open.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('register') }}">Start tracking <span aria-hidden="true">↗</span></a>
+      <a class="button button-quiet" href="{{ url_for('login') }}">I have an account</a>
+    </div>
+    <div class="hero-note"><span class="tiny-check">✓</span> A calmer way to move work forward</div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a project progress board">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✳</div>
+    <div class="preview-card">
+      <div class="preview-head"><div><div class="preview-kicker">YOUR WEEK, IN FOCUS</div><strong>Product launch</strong></div><span class="preview-menu">···</span></div>
+      <div class="preview-progress"><span>Project progress</span><b>68%</b></div>
+      <div class="progress-track"><span style="width:68%"></span></div>
+      <div class="preview-divider"></div>
+      <div class="preview-task"><span class="task-check done">✓</span><span>Map the launch story</span><small>Done</small></div>
+      <div class="preview-task"><span class="task-check done">✓</span><span>Review the first draft</span><small>Done</small></div>
+      <div class="preview-task"><span class="task-check"></span><span>Share with the team</span><small class="task-next">Next</small></div>
+      <div class="preview-foot"><span class="mini-avatar">A</span><span>One step at a time.</span><span class="leaf-mark">↗</span></div>
+    </div>
+    <div class="floating-note"><span class="floating-icon">✦</span><span><b>One thing at a time</b><small>Your next step is ready.</small></span></div>
+  </div>
+</section>
+<section class="feature-row" aria-label="What you can do">
+  <div class="feature"><span class="feature-number">01</span><div><b>Break it down</b><p>Make every topic easier to start with small, manageable tasks.</p></div></div>
+  <div class="feature"><span class="feature-number">02</span><div><b>See your progress</b><p>Get a quick read on what’s moving and what’s ready to finish.</p></div></div>
+  <div class="feature"><span class="feature-number">03</span><div><b>Clear the blockers</b><p>Call out what’s in the way and give it the attention it needs.</p></div></div>
+</section>
+{% endblock %}

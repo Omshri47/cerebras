@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Log in · Trackwell{% endblock %}
+{% block page_id %}auth{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-aside">
+    <div class="auth-quote-mark">“</div>
+    <blockquote>Small steps add up to the work you’re proud of.</blockquote>
+    <p>Make room for progress, one clear next step at a time.</p>
+    <div class="auth-aside-art"><span class="art-ring"></span><span class="art-leaf">✳</span><span class="art-check">✓</span></div>
+  </div>
+  <div class="auth-card">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>Good to see you.</h1>
+    <p class="form-subtitle">Log in to pick up where you left off.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required autofocus></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" required></label>
+      <button class="button button-full" type="submit">Log in <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">New to Trackwell? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

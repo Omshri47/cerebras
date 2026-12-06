@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Workspace · Trackwell{% endblock %}
+{% block page_id %}dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-top">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR WORKSPACE</div>
+    <h1>Good things take <span>progress.</span></h1>
+    <p class="page-lede">Welcome back, {{ current_user.name.split(' ')[0] }}. Here’s where your projects stand.</p>
+  </div>
+  <button class="button" id="add-topic-btn" type="button"><span class="plus">＋</span> New topic</button>
+</section>
+<section class="stat-grid" id="overview-stats" aria-label="Workspace summary">
+  <article class="stat-card"><span class="stat-icon icon-lilac">◫</span><span class="stat-label">Topics in motion</span><strong data-stat="active_topics">—</strong><small><span data-stat="total_topics">—</span> total topics</small></article>
+  <article class="stat-card"><span class="stat-icon icon-mint">✓</span><span class="stat-label">Tasks completed</span><strong><span data-stat="completed_tasks">—</span><small class="stat-inline"> / <span data-stat="total_tasks">—</span></small></strong><small>Keep the momentum going</small></article>
+  <article class="stat-card"><span class="stat-icon icon-peach">◎</span><span class="stat-label">Open blockers</span><strong data-stat="blockers">—</strong><small>Tasks waiting on something</small></article>
+  <article class="stat-card"><span class="stat-icon icon-sand">◷</span><span class="stat-label">Past due</span><strong data-stat="overdue_topics">—</strong><small>Topics that may need a reset</small></article>
+</section>
+<section class="workspace-section">
+  <div class="section-heading"><div><h2>Your topics</h2><p>Small steps, steady progress.</p></div><div class="topic-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="Find a topic" aria-label="Search topics"></label><select id="topic-filter" class="filter-select" aria-label="Filter topics"><option value="all">All topics</option><option value="in_progress">In progress</option><option value="not_started">Not started</option><option value="on_hold">On hold</option><option value="completed">Completed</option></select></div></div>
+  <div id="topic-list" class="topic-grid" aria-live="polite"><div class="loading-state">Gathering your topics…</div></div>
+</section>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+{% endblock %}
+{% block dialogs %}
+<dialog class="modal" id="topic-modal" aria-labelledby="topic-modal-title">
+  <form id="topic-form" class="modal-card">
+    <div class="modal-heading"><div><span class="eyebrow">PROJECT TOPIC</span><h2 id="topic-modal-title">Create a topic</h2></div><button class="icon-button" type="button" data-close-modal aria-label="Close">×</button></div>
+    <input type="hidden" id="topic-id">
+    <label>Topic name<input id="topic-title" name="title" maxlength="120" placeholder="e.g. Website refresh" required></label>
+    <label>Description <span class="optional">Optional</span><textarea id="topic-description" name="description" rows="3" maxlength="2000" placeholder="What does success look like for this topic?"></textarea></label>
+    <div class="form-two-col"><label>Status<select id="topic-status"><option value="not_started">Not started</option><option value="in_progress">In progress</option><option value="on_hold">On hold</option><option value="completed">Completed</option></select></label><label>Priority<select id="topic-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label></div>
+    <label>Target date <span class="optional">Optional</span><input id="topic-due-date" type="date"></label>
+    <div class="modal-actions"><button class="button button-quiet" type="button" data-close-modal>Cancel</button><button class="button" type="submit">Save topic <span aria-hidden="true">→</span></button></div>
+  </form>
+</dialog>
+<dialog class="modal" id="task-modal" aria-labelledby="task-modal-title">
+  <form id="task-form" class="modal-card">
+    <div class="modal-heading"><div><span class="eyebrow">NEXT STEP</span><h2 id="task-modal-title">Add a task</h2></div><button class="icon-button" type="button" data-close-modal aria-label="Close">×</button></div>
+    <input type="hidden" id="task-topic-id"><input type="hidden" id="task-id">
+    <label>Task name<input id="task-title" maxlength="160" placeholder="What’s the next step?" required></label>
+    <label>Details <span class="optional">Optional</span><textarea id="task-description" rows="3" maxlength="1000" placeholder="Add any helpful context"></textarea></label>
+    <label>Blocker <span class="optional">Leave blank if clear</span><input id="task-blocker" maxlength="500" placeholder="What’s holding this up?"></label>
+    <div class="modal-actions"><button class="button button-quiet" type="button" data-close-modal>Cancel</button><button class="button" type="submit">Save task <span aria-hidden="true">→</span></button></div>
+  </form>
+</dialog>
+{% endblock %}

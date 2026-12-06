@@ -1,12 +1,9 @@
-{% extends "base.html" %}
-{% block title %}Workspace · Trackwell{% endblock %}
-{% block page_id %}dashboard{% endblock %}
-{% block content %}
+<%- include('partials/header') %>
 <section class="dashboard-top">
   <div>
     <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR WORKSPACE</div>
     <h1>Good things take <span>progress.</span></h1>
-    <p class="page-lede">Welcome back, {{ current_user.name.split(' ')[0] }}. Here’s where your projects stand.</p>
+    <p class="page-lede">Welcome back, <%= currentUser.name.split(' ')[0] %>. Here’s where your projects stand.</p>
   </div>
   <button class="button" id="add-topic-btn" type="button"><span class="plus">＋</span> New topic</button>
 </section>
@@ -21,8 +18,7 @@
   <div id="topic-list" class="topic-grid" aria-live="polite"><div class="loading-state">Gathering your topics…</div></div>
 </section>
 <div id="toast-region" class="toast-region" aria-live="polite"></div>
-{% endblock %}
-{% block dialogs %}
+</main>
 <dialog class="modal" id="topic-modal" aria-labelledby="topic-modal-title">
   <form id="topic-form" class="modal-card">
     <div class="modal-heading"><div><span class="eyebrow">PROJECT TOPIC</span><h2 id="topic-modal-title">Create a topic</h2></div><button class="icon-button" type="button" data-close-modal aria-label="Close">×</button></div>
@@ -44,4 +40,11 @@
     <div class="modal-actions"><button class="button button-quiet" type="button" data-close-modal>Cancel</button><button class="button" type="submit">Save task <span aria-hidden="true">→</span></button></div>
   </form>
 </dialog>
-{% endblock %}
+<dialog class="modal" id="confirm-modal" aria-labelledby="confirm-modal-title">
+  <div class="modal-card">
+    <div class="modal-heading"><div><span class="eyebrow">CONFIRM ACTION</span><h2 id="confirm-modal-title">Delete item</h2></div><button class="icon-button" type="button" data-close-modal aria-label="Close">×</button></div>
+    <p id="confirm-modal-message" class="page-lede"></p>
+    <div class="modal-actions"><button class="button button-quiet" type="button" data-close-modal>Cancel</button><button class="button" id="confirm-modal-ok" type="button">Delete</button></div>
+  </div>
+</dialog>
+<%- include('partials/footer') %>

@@ -1,7 +1,4 @@
-{% extends "base.html" %}
-{% block title %}Log in · Trackwell{% endblock %}
-{% block page_id %}auth{% endblock %}
-{% block content %}
+<%- include('partials/header') %>
 <section class="auth-wrap">
   <div class="auth-aside">
     <div class="auth-quote-mark">“</div>
@@ -14,12 +11,13 @@
     <h1>Good to see you.</h1>
     <p class="form-subtitle">Log in to pick up where you left off.</p>
     <form method="post" class="form-stack">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
       <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required autofocus></label>
       <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" required></label>
       <button class="button button-full" type="submit">Log in <span aria-hidden="true">→</span></button>
     </form>
-    <p class="auth-switch">New to Trackwell? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <p class="auth-switch">New to Trackwell? <a href="/register">Create an account</a></p>
   </div>
 </section>
-{% endblock %}
+</main>
+<%- include('partials/footer') %>

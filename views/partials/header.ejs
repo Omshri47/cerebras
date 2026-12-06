@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="<%= csrfToken %>">
+  <meta name="description" content="A calm, focused space to plan project topics, track work, and clear blockers.">
+  <meta property="og:title" content="<%= title || 'Trackwell — Project Topic Progress Tracker' %>">
+  <meta property="og:description" content="A calm, focused space to plan project topics, track work, and clear blockers.">
+  <title><%= title || 'Trackwell — Project Topic Progress Tracker' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <% if (typeof includeChartJs !== 'undefined' && includeChartJs) { %>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <% } %>
+</head>
+<body data-page="<%= pageId || '' %>">
+  <header class="site-header">
+    <a class="brand" href="<%= currentUser ? '/dashboard' : '/' %>" aria-label="Project tracker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 16.5 13.2 22 24 10"/><path d="M16 3.5a12.5 12.5 0 1 0 12.5 12.5"/></svg></span>
+      <span class="brand-name">track<span>well</span></span>
+    </a>
+    <% if (currentUser) { %>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/dashboard" class="<%= activeRoute === 'dashboard' ? 'active' : '' %>">Workspace</a>
+      <a href="/analytics" class="<%= activeRoute === 'analytics' ? 'active' : '' %>">Insights</a>
+    </nav>
+    <div class="header-actions">
+      <a class="avatar-link" href="/profile" aria-label="Profile settings"><%= currentUser.name.slice(0, 1).toUpperCase() %></a>
+      <form method="post" action="/logout" class="logout-form">
+        <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+        <button class="text-button" type="submit">Log out</button>
+      </form>
+    </div>
+    <% } else { %>
+    <nav class="public-nav" aria-label="Main navigation">
+      <a href="/login" class="text-button">Log in</a>
+      <a href="/register" class="button button-small">Get started <span aria-hidden="true">↗</span></a>
+    </nav>
+    <% } %>
+  </header>
+
+  <main class="page-shell <%= shellClass || '' %>">
+    <% if (flashes && flashes.length > 0) { %>
+    <div class="flash-stack" role="status">
+      <% for (const item of flashes) { %>
+      <div class="flash flash-<%= item.category %>"><%= item.message %></div>
+      <% } %>
+    </div>
+    <% } %>

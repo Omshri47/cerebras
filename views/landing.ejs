@@ -1,16 +1,12 @@
-{% extends "base.html" %}
-{% block title %}Plan with clarity · Trackwell{% endblock %}
-{% block page_id %}landing{% endblock %}
-{% block shell_class %}landing-shell{% endblock %}
-{% block content %}
+<%- include('partials/header') %>
 <section class="hero">
   <div class="hero-copy">
     <div class="eyebrow"><span class="eyebrow-dot"></span> A little more clarity, every day</div>
     <h1>Make progress<br>feel <span>possible.</span></h1>
     <p class="hero-intro">Turn big project topics into small, clear next steps. Keep your momentum visible and blockers out in the open.</p>
     <div class="hero-actions">
-      <a class="button" href="{{ url_for('register') }}">Start tracking <span aria-hidden="true">↗</span></a>
-      <a class="button button-quiet" href="{{ url_for('login') }}">I have an account</a>
+      <a class="button" href="/register">Start tracking <span aria-hidden="true">↗</span></a>
+      <a class="button button-quiet" href="/login">I have an account</a>
     </div>
     <div class="hero-note"><span class="tiny-check">✓</span> A calmer way to move work forward</div>
   </div>
@@ -35,4 +31,5 @@
   <div class="feature"><span class="feature-number">02</span><div><b>See your progress</b><p>Get a quick read on what’s moving and what’s ready to finish.</p></div></div>
   <div class="feature"><span class="feature-number">03</span><div><b>Clear the blockers</b><p>Call out what’s in the way and give it the attention it needs.</p></div></div>
 </section>
-{% endblock %}
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<section class="dashboard-top"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR ACCOUNT</div><h1>Make it <span>yours.</span></h1><p class="page-lede">Manage your profile and keep your account up to date.</p></div><a class="button button-quiet" href="/dashboard">← Back to workspace</a></section>
+<section class="profile-layout">
+  <aside class="profile-sidebar"><div class="profile-avatar"><%= currentUser.name.slice(0, 1).toUpperCase() %></div><h2><%= currentUser.name %></h2><p><%= currentUser.email %></p><span class="member-since">Member since <%= currentUser.created_at.slice(0, 10) %></span><div class="profile-sidebar-note"><span>✳</span><p>Progress happens one thoughtful step at a time.</p></div></aside>
+  <div class="profile-forms">
+    <form id="profile-form" class="panel profile-panel"><div class="panel-heading"><div><span class="eyebrow">PERSONAL DETAILS</span><h2>Your profile</h2></div></div><label>Name<input id="profile-name" name="name" maxlength="80" value="<%= currentUser.name %>" required></label><label>Email address<input id="profile-email" name="email" type="email" value="<%= currentUser.email %>" required></label><div class="form-footer"><span class="save-message" id="profile-message" aria-live="polite"></span><button class="button" type="submit">Save changes <span>→</span></button></div></form>
+    <form id="password-form" class="panel profile-panel"><div class="panel-heading"><div><span class="eyebrow">ACCOUNT SECURITY</span><h2>Change password</h2></div></div><label>Current password<input id="current-password" type="password" autocomplete="current-password" required></label><label>New password<input id="new-password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></label><div class="form-footer"><span class="save-message" id="password-message" aria-live="polite"></span><button class="button button-quiet" type="submit">Update password <span>→</span></button></div></form>
+  </div>
+</section>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+</main>
+<%- include('partials/footer') %>

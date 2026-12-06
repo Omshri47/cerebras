@@ -1,0 +1,8 @@
+{
+  "name": "Trackwell — Project Topic Progress Tracker",
+  "description": "A calm, focused space to plan project topics, track work, and clear blockers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

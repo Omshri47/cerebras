@@ -1,4 +1,0 @@
-Flask>=3.0,<4.0
-cerebras-cloud-sdk>=1.0.0
-python-dotenv>=1.0
-gunicorn>=22.0; platform_system != "Windows"

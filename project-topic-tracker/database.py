@@ -24,7 +24,7 @@ def close_db(_error=None):
 
 
 def init_db():
-    """Create the database tables if they do not already exist."""
+    """Create or upgrade the database tables without dropping user data."""
     db = get_db()
     db.executescript(
         """
@@ -66,4 +66,35 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_tasks_topic ON tasks(topic_id);
         """
     )
+    # Older local database files may predate these columns. Add them in-place
+    # so a stale tracker.db cannot break login/profile rendering at runtime.
+    migrations = {
+        "users": {
+            "name": "TEXT NOT NULL DEFAULT ''",
+            "email": "TEXT NOT NULL DEFAULT ''",
+            "password_hash": "TEXT NOT NULL DEFAULT ''",
+            "created_at": "TEXT NOT NULL DEFAULT ''",
+        },
+        "topics": {
+            "description": "TEXT NOT NULL DEFAULT ''",
+            "status": "TEXT NOT NULL DEFAULT 'not_started'",
+            "priority": "TEXT NOT NULL DEFAULT 'medium'",
+            "due_date": "TEXT",
+            "created_at": "TEXT NOT NULL DEFAULT ''",
+            "updated_at": "TEXT NOT NULL DEFAULT ''",
+        },
+        "tasks": {
+            "description": "TEXT NOT NULL DEFAULT ''",
+            "is_done": "INTEGER NOT NULL DEFAULT 0",
+            "blocker": "TEXT NOT NULL DEFAULT ''",
+            "sort_order": "INTEGER NOT NULL DEFAULT 0",
+            "created_at": "TEXT NOT NULL DEFAULT ''",
+            "updated_at": "TEXT NOT NULL DEFAULT ''",
+        },
+    }
+    for table, columns in migrations.items():
+        present = {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
+        for column, definition in columns.items():
+            if column not in present:
+                db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
     db.commit()

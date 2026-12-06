@@ -2,6 +2,8 @@
 
 import os
 import secrets
+import logging
+import sqlite3
 from datetime import date
 from functools import wraps
 from pathlib import Path
@@ -17,13 +19,26 @@ from services.cerebras_service import CerebrasServiceError, suggest_tasks
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
+APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
+SECRET_KEY = os.getenv("SECRET_KEY")
+if APP_ENV == "production" and (not SECRET_KEY or SECRET_KEY == "replace-with-a-long-random-secret"):
+    raise RuntimeError("Set a unique SECRET_KEY before starting in production.")
+
+database_setting = Path(os.getenv("DATABASE", str(BASE_DIR / "tracker.db")))
+if not database_setting.is_absolute():
+    database_setting = BASE_DIR / database_setting
+
 app = Flask(__name__)
 app.config.update(
-    SECRET_KEY=os.getenv("SECRET_KEY", "development-key-change-before-deploying"),
-    DATABASE=os.getenv("DATABASE", str(BASE_DIR / "tracker.db")),
+    SECRET_KEY=SECRET_KEY or "development-only-change-me",
+    DATABASE=str(database_setting),
+    MAX_CONTENT_LENGTH=2 * 1024 * 1024,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=APP_ENV == "production",
+    PREFERRED_URL_SCHEME="https" if APP_ENV == "production" else "http",
 )
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper())
 app.teardown_appcontext(close_db)
 
 
@@ -56,7 +71,12 @@ def get_current_user():
     user_id = session.get("user_id")
     if not user_id:
         return None
-    row = get_db().execute("SELECT id, name, email, created_at FROM users WHERE id = ?", (user_id,)).fetchone()
+    try:
+        row = get_db().execute("SELECT id, name, email, created_at FROM users WHERE id = ?", (user_id,)).fetchone()
+    except sqlite3.DatabaseError:
+        app.logger.exception("Could not load the signed-in user from SQLite")
+        session.clear()
+        return None
     return dict(row) if row else None
 
 
@@ -122,6 +142,30 @@ def landing():
     return render_template("landing.html")
 
 
+@app.get("/health")
+def health():
+    try:
+        get_db().execute("SELECT 1").fetchone()
+    except sqlite3.DatabaseError:
+        app.logger.exception("Health check failed: database unavailable")
+        return jsonify(status="unavailable"), 503
+    return jsonify(status="ok"), 200
+
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    app.logger.error("Unhandled application error", exc_info=(type(error), error, error.__traceback__))
+    return render_template("error.html", error_code=500), 500
+
+
+@app.errorhandler(413)
+def request_too_large(_error):
+    if request.path.startswith("/api/"):
+        return jsonify(error="Request is too large."), 413
+    flash("That submission is too large. Please shorten it and try again.", "error")
+    return redirect(request.referrer or url_for("landing")), 303
+
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if get_current_user():
@@ -144,12 +188,17 @@ def register():
                     (name, email, generate_password_hash(password)),
                 )
                 db.commit()
-            except Exception as exc:
+            except sqlite3.IntegrityError as exc:
                 db.rollback()
                 if "UNIQUE" in str(exc).upper():
                     flash("An account with that email already exists.", "error")
                 else:
-                    raise
+                    app.logger.exception("Account registration failed")
+                    flash("We could not create your account. Please try again.", "error")
+            except sqlite3.DatabaseError:
+                db.rollback()
+                app.logger.exception("Database error during registration")
+                flash("The account database is temporarily unavailable. Please try again shortly.", "error")
             else:
                 session.clear()
                 session["user_id"] = cursor.lastrowid
@@ -165,7 +214,12 @@ def login():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
-        user = get_db().execute("SELECT id, password_hash FROM users WHERE email = ?", (email,)).fetchone()
+        try:
+            user = get_db().execute("SELECT id, password_hash FROM users WHERE email = ?", (email,)).fetchone()
+        except sqlite3.DatabaseError:
+            app.logger.exception("Database error during login")
+            flash("The account database is temporarily unavailable. Please try again shortly.", "error")
+            return render_template("login.html"), 503
         if not user or not check_password_hash(user["password_hash"], password):
             flash("Email or password is incorrect.", "error")
         else:

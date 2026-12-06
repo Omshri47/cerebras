@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong · Trackwell{% endblock %}
+{% block page_id %}error{% endblock %}
+{% block content %}
+<section class="empty-state error-page">
+  <div class="empty-illustration">!</div>
+  <span class="eyebrow">ERROR {{ error_code }}</span>
+  <h1>We hit a snag.</h1>
+  <p>The request could not be completed. Your work is safe. Please try again in a moment.</p>
+  <a class="button" href="{{ url_for('landing') }}">Return home <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}
